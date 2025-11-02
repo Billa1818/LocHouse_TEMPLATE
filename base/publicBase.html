@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocHouse - Location Résidentielle et Touristique au Bénin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+    
+    <!-- HEADER -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-home text-3xl text-blue-600"></i>
+                        <span class="text-2xl font-bold text-gray-800">Loc<span class="text-blue-600">House</span></span>
+                    </a>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="/" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-home"></i>
+                        <span>Accueil</span>
+                    </a>
+                    <a href="/recherche" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-search"></i>
+                        <span>Rechercher</span>
+                    </a>
+                    <a href="/proprietaires" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-building"></i>
+                        <span>Propriétaires</span>
+                    </a>
+                    <a href="/contact" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact</span>
+                    </a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="/connexion" class="flex items-center space-x-2 px-4 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Connexion</span>
+                    </a>
+                    <a href="/inscription" class="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Inscription</span>
+                    </a>
+                </div>
+
+                <!-- Menu Mobile -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Mobile -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 border-t mt-2 pt-4">
+                <nav class="flex flex-col space-y-3">
+                    <a href="/" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-home"></i>
+                        <span>Accueil</span>
+                    </a>
+                    <a href="/recherche" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-search"></i>
+                        <span>Rechercher</span>
+                    </a>
+                    <a href="/proprietaires" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-building"></i>
+                        <span>Propriétaires</span>
+                    </a>
+                    <a href="/contact" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact</span>
+                    </a>
+                    <div class="flex flex-col space-y-2 pt-2">
+                        <a href="/connexion" class="flex items-center justify-center space-x-2 px-4 py-2 text-center text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Connexion</span>
+                        </a>
+                        <a href="/inscription" class="flex items-center justify-center space-x-2 px-4 py-2 text-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Inscription</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+        <!-- Contenu principal ici -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- À propos -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-home text-2xl text-blue-500"></i>
+                        <span class="text-xl font-bold text-white">Loc<span class="text-blue-500">House</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">
+                        Plateforme de location résidentielle et touristique sécurisée au Bénin.
+                    </p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Liens Rapides -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Liens Rapides</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/recherche" class="hover:text-blue-500 transition">Rechercher un logement</a></li>
+                        <li><a href="/proprietaires" class="hover:text-blue-500 transition">Devenir propriétaire</a></li>
+                        <li><a href="/tarifs" class="hover:text-blue-500 transition">Tarifs d'abonnement</a></li>
+                        <li><a href="/faq" class="hover:text-blue-500 transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/contact" class="hover:text-blue-500 transition">Nous contacter</a></li>
+                        <li><a href="/aide" class="hover:text-blue-500 transition">Centre d'aide</a></li>
+                        <li><a href="/cgu" class="hover:text-blue-500 transition">CGU</a></li>
+                        <li><a href="/confidentialite" class="hover:text-blue-500 transition">Confidentialité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-map-marker-alt text-blue-500 mt-1"></i>
+                            <span>Cotonou, Bénin</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-blue-500"></i>
+                            <a href="mailto:contact@lochouse.bj" class="hover:text-blue-500 transition">contact@lochouse.bj</a>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone text-blue-500"></i>
+                            <span>+229 XX XX XX XX</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ligne de séparation -->
+            <div class="border-t border-gray-800 mt-8 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                    <p>&copy; 2025 LocHouse. Tous droits réservés.</p>
+                    <p class="mt-2 md:mt-0">Conçu avec <i class="fas fa-heart text-red-500"></i> au Bénin</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>

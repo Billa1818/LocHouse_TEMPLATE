@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocHouse - Back-Office Administrateur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+    
+    <!-- HEADER -->
+    <header class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 shadow-2xl sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-4">
+                    <a href="/admin/dashboard" class="flex items-center space-x-2 group">
+                        <i class="fas fa-shield-alt text-3xl text-red-500 group-hover:scale-110 transition-transform"></i>
+                        <div>
+                            <span class="text-2xl font-bold text-white">Loc<span class="text-red-500">House</span></span>
+                            <span class="ml-2 text-xs bg-red-500 text-white px-2 py-1 rounded-full font-semibold">ADMIN</span>
+                        </div>
+                    </a>
+                </div>
+
+                <nav class="hidden lg:flex items-center space-x-2">
+                    <a href="#" class="flex items-center space-x-2 text-white bg-gray-700 transition px-4 py-2 rounded-lg">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 text-gray-300 hover:text-white hover:bg-gray-700 transition px-4 py-2 rounded-lg">
+                        <i class="fas fa-users"></i>
+                        <span>Utilisateurs</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 text-gray-300 hover:text-white hover:bg-gray-700 transition px-4 py-2 rounded-lg relative">
+                        <i class="fas fa-list-check"></i>
+                        <span>Annonces</span>
+                        <span class="absolute -top-1 -right-1 bg-yellow-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center animate-pulse">8</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-2 text-gray-300 hover:text-white hover:bg-gray-700 transition px-4 py-2 rounded-lg relative">
+                        <i class="fas fa-id-card-alt"></i>
+                        <span>Vérifications</span>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center animate-pulse">12</span>
+                    </a>
+                </nav>
+
+                <div class="hidden lg:flex items-center space-x-4">
+                    <button class="relative text-gray-300 hover:text-white transition p-2 hover:bg-gray-700 rounded-lg">
+                        <i class="fas fa-bell text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">9</span>
+                    </button>
+
+                    <div class="relative">
+                        <button id="userMenuBtn" class="flex items-center space-x-2 text-gray-300 hover:text-white transition p-2 rounded-lg hover:bg-gray-700">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white font-semibold border-2 border-red-400">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="text-left">
+                                <div class="font-medium text-white">Admin</div>
+                                <div class="text-xs text-gray-400">Super Admin</div>
+                            </div>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </button>
+
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-2xl py-2 border">
+                            <div class="px-4 py-3 border-b">
+                                <p class="text-sm font-semibold text-gray-800">Admin Principal</p>
+                                <p class="text-xs text-gray-500">admin@lochouse.bj</p>
+                                <span class="mt-2 inline-block text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full font-medium">
+                                    <i class="fas fa-shield-alt"></i> Super Admin
+                                </span>
+                            </div>
+                            <a href="#" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-user"></i>
+                                <span>Mon Profil</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 px-4 py-2 text-gray-700 hover:bg-gray-100 transition">
+                                <i class="fas fa-cog"></i>
+                                <span>Paramètres</span>
+                            </a>
+                            <div class="border-t my-2"></div>
+                            <a href="#" class="flex items-center space-x-3 px-4 py-2 text-red-600 hover:bg-red-50 transition">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Déconnexion</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="mobileMenuBtn" class="lg:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        
+        <!-- Page Header -->
+        <div class="mb-8 animate-slide-in">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                <i class="fas fa-chart-line text-red-500"></i> Dashboard Administrateur
+            </h1>
+            <p class="text-gray-600">Vue d'ensemble de la plateforme LocHouse</p>
+        </div>
+
+        <!-- Quick Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Utilisateurs Actifs -->
+            <div class="stat-card bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-white/20 p-3 rounded-xl">
+                        <i class="fas fa-users text-2xl"></i>
+                    </div>
+                    <span class="text-sm bg-white/20 px-3 py-1 rounded-full">+12.5%</span>
+                </div>
+                <h3 class="text-4xl font-bold mb-1">1,847</h3>
+                <p class="text-blue-100">Utilisateurs Actifs</p>
+            </div>
+
+            <!-- Annonces -->
+            <div class="stat-card bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-white/20 p-3 rounded-xl">
+                        <i class="fas fa-home text-2xl"></i>
+                    </div>
+                    <span class="text-sm bg-white/20 px-3 py-1 rounded-full">+8.2%</span>
+                </div>
+                <h3 class="text-4xl font-bold mb-1">342</h3>
+                <p class="text-green-100">Annonces Actives</p>
+            </div>
+
+            <!-- En Attente -->
+            <div class="stat-card bg-gradient-to-br from-yellow-500 to-orange-500 rounded-2xl p-6 text-white shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-white/20 p-3 rounded-xl">
+                        <i class="fas fa-clock text-2xl"></i>
+                    </div>
+                    <span class="text-sm bg-red-500 px-3 py-1 rounded-full animate-pulse">Urgent</span>
+                </div>
+                <h3 class="text-4xl font-bold mb-1">25</h3>
+                <p class="text-orange-100">En Attente</p>
+            </div>
+
+            <!-- Revenus -->
+            <div class="stat-card bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="bg-white/20 p-3 rounded-xl">
+                        <i class="fas fa-dollar-sign text-2xl"></i>
+                    </div>
+                    <span class="text-sm bg-white/20 px-3 py-1 rounded-full">+15.3%</span>
+                </div>
+                <h3 class="text-4xl font-bold mb-1">47.5K</h3>
+                <p class="text-purple-100">Revenus (XOF)</p>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Activity Chart -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-bold text-gray-800">
+                        <i class="fas fa-chart-area text-blue-500"></i> Activité de la Plateforme
+                    </h2>
+                    <select class="bg-gray-100 border-0 rounded-lg px-4 py-2 text-sm">
+                        <option>7 derniers jours</option>
+                        <option>30 derniers jours</option>
+                        <option>3 derniers mois</option>
+                    </select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-bolt text-yellow-500"></i> Actions Rapides
+                </h2>
+                <div class="space-y-3">
+                    <button class="w-full bg-gradient-to-r from-red-500 to-red-600 text-white px-4 py-3 rounded-xl hover:shadow-lg transition flex items-center justify-between group">
+                        <span class="flex items-center space-x-2">
+                            <i class="fas fa-id-card-alt"></i>
+                            <span>Vérifications</span>
+                        </span>
+                        <span class="bg-white text-red-600 px-2 py-1 rounded-full text-xs font-bold group-hover:scale-110 transition">12</span>
+                    </button>
+                    <button class="w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-4 py-3 rounded-xl hover:shadow-lg transition flex items-center justify-between group">
+                        <span class="flex items-center space-x-2">
+                            <i class="fas fa-list-check"></i>
+                            <span>Annonces</span>
+                        </span>
+                        <span class="bg-white text-orange-600 px-2 py-1 rounded-full text-xs font-bold group-hover:scale-110 transition">8</span>
+                    </button>
+                    <button class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3 rounded-xl hover:shadow-lg transition flex items-center justify-between">
+                        <span class="flex items-center space-x-2">
+                            <i class="fas fa-comments"></i>
+                            <span>Avis</span>
+                        </span>
+                        <span class="bg-white text-blue-600 px-2 py-1 rounded-full text-xs font-bold">5</span>
+                    </button>
+                    <button class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-3 rounded-xl hover:shadow-lg transition flex items-center space-x-2">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Nouvelle Annonce</span>
+                    </button>
+                    <button class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white px-4 py-3 rounded-xl hover:shadow-lg transition flex items-center space-x-2">
+                        <i class="fas fa-file-export"></i>
+                        <span>Exporter Rapport</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity & Pending Items -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            
+            <!-- Pending Verifications -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">
+                        <i class="fas fa-exclamation-circle text-red-500"></i> Vérifications en Attente
+                    </h2>
+                    <a href="#" class="text-red-500 text-sm hover:underline">Voir tout</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                            JD
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">Jean Dupont</h4>
+                            <p class="text-xs text-gray-500">Vérification d'identité • Il y a 2h</p>
+                        </div>
+                        <button class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-600 transition">
+                            Vérifier
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white font-bold">
+                            MS
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">Marie Sossou</h4>
+                            <p class="text-xs text-gray-500">Document propriétaire • Il y a 5h</p>
+                        </div>
+                        <button class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-600 transition">
+                            Vérifier
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition cursor-pointer">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                            AK
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-800">Amidou Kora</h4>
+                            <p class="text-xs text-gray-500">Vérification bancaire • Il y a 1j</p>
+                        </div>
+                        <button class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-600 transition">
+                            Vérifier
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-800">
+                        <i class="fas fa-history text-blue-500"></i> Activité Récente
+                    </h2>
+                    <a href="#" class="text-blue-500 text-sm hover:underline">Voir tout</a>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-start space-x-3 pb-4 border-b border-gray-100">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-check text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800"><strong>Annonce validée</strong></p>
+                            <p class="text-xs text-gray-500">Villa 3 pièces à Cotonou approuvée</p>
+                            <p class="text-xs text-gray-400 mt-1">Il y a 15 minutes</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 pb-4 border-b border-gray-100">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-user-plus text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800"><strong>Nouvel utilisateur</strong></p>
+                            <p class="text-xs text-gray-500">Sophie Martin vient de s'inscrire</p>
+                            <p class="text-xs text-gray-400 mt-1">Il y a 32 minutes</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3 pb-4 border-b border-gray-100">
+                        <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-star text-yellow-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800"><strong>Nouvel avis</strong></p>
+                            <p class="text-xs text-gray-500">Avis 5 étoiles sur une location</p>
+                            <p class="text-xs text-gray-400 mt-1">Il y a 1 heure</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-crown text-purple-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm text-gray-800"><strong>Nouvel abonnement</strong></p>
+                            <p class="text-xs text-gray-500">Abonnement Premium souscrit</p>
+                            <p class="text-xs text-gray-400 mt-1">Il y a 2 heures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="bg-white rounded-2xl p-6 shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-tachometer-alt text-purple-500"></i> Métriques de Performance
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="relative inline-flex items-center justify-center mb-4">
+                        <svg class="w-32 h-32">
+                            <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                            <circle cx="64" cy="64" r="56" stroke="#10b981" stroke-width="8" fill="none" stroke-dasharray="351.86" stroke-dashoffset="87.96" class="progress-ring"></circle>
+                        </svg>
+                        <div class="absolute">
+                            <p class="text-3xl font-bold text-gray-800">75%</p>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-gray-800">Taux de Validation</h3>
+                    <p class="text-sm text-gray-500">Annonces approuvées</p>
+                </div>
+                <div class="text-center">
+                    <div class="relative inline-flex items-center justify-center mb-4">
+                        <svg class="w-32 h-32">
+                            <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                            <circle cx="64" cy="64" r="56" stroke="#3b82f6" stroke-width="8" fill="none" stroke-dasharray="351.86" stroke-dashoffset="49.26" class="progress-ring"></circle>
+                        </svg>
+                        <div class="absolute">
+                            <p class="text-3xl font-bold text-gray-800">86%</p>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-gray-800">Satisfaction</h3>
+                    <p class="text-sm text-gray-500">Note moyenne utilisateurs</p>
+                </div>
+                <div class="text-center">
+                    <div class="relative inline-flex items-center justify-center mb-4">
+                        <svg class="w-32 h-32">
+                            <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                            <circle cx="64" cy="64" r="56" stroke="#f59e0b" stroke-width="8" fill="none" stroke-dasharray="351.86" stroke-dashoffset="123.15" class="progress-ring"></circle>
+                        </svg>
+                        <div class="absolute">
+                            <p class="text-3xl font-bold text-gray-800">65%</p>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-gray-800">Réponse Rapide</h3>
+                    <p class="text-sm text-gray-500">< 2h de traitement</p>
+                </div>
+                <div class="text-center">
+                    <div class="relative inline-flex items-center justify-center mb-4">
+                        <svg class="w-32 h-32">
+                            <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                            <circle cx="64" cy="64" r="56" stroke="#8b5cf6" stroke-width="8" fill="none" stroke-dasharray="351.86" stroke-dashoffset="31.67" class="progress-ring"></circle>
+                        </svg>
+                        <div class="absolute">
+                            <p class="text-3xl font-bold text-gray-800">91%</p>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-gray-800">Uptime</h3>
+                    <p class="text-sm text-gray-500">Disponibilité serveur</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 mt-8">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-shield-alt text-2xl text-red-500"></i>
+                        <span class="text-xl font-bold text-white">Loc<span class="text-red-500">House</span></span>
+                        <span class="text-xs bg-red-500 text-white px-2 py-1 rounded-full">ADMIN</span>
+                    </div>
+                    <p class="text-sm text-gray-400">
+                        Back-Office Administrateur - Gestion et modération de la plateforme LocHouse.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Accès Rapide</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-red-500 transition">Dashboard</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition">Vérifications en attente</a></li>
+                        <li><a href="#" class="hover:text-red-500 transition">Modération annonces</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Système</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-circle text-green-500 text-xs"></i>
+                            <span>Système opérationnel</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-database text-blue-500"></i>
+                            <span>Base de données: OK</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-6 pt-6 text-center text-sm text-gray-500">
+                <p>&copy; 2025 LocHouse - Back-Office Administrateur</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu toggles
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const userMenuBtn = document.getElementById('userMenuBtn');
+        const userDropdown = document.getElementById('userDropdown');
+        
+        if (userMenuBtn) {
+            userMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                userDropdown.classList.toggle('hidden');
+            });
+        }
+
+        document.addEventListener('click', () => {
+            if (userDropdown) userDropdown.classList.add('hidden');
+        });
+
+        // Simple chart simulation
+        const canvas = document.getElementById('activityChart');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = 300;
+            
+            const data = [45, 52, 48, 65, 58, 72, 68];
+            const labels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+            const max = Math.max(...data) + 10;
+            const barWidth = canvas.width / data.length - 20;
+            
+            // Draw bars
+            data.forEach((value, i) => {
+                const barHeight = (value / max) * (canvas.height - 60);
+                const x = i * (canvas.width / data.length) + 10;
+                const y = canvas.height - barHeight - 40;
+                
+                // Gradient
+                const gradient = ctx.createLinearGradient(0, y, 0, canvas.height - 40);
+                gradient.addColorStop(0, '#3b82f6');
+                gradient.addColorStop(1, '#1e40af');
+                
+                ctx.fillStyle = gradient;
+                ctx.fillRect(x, y, barWidth, barHeight);
+                
+                // Labels
+                ctx.fillStyle = '#6b7280';
+                ctx.font = '12px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(labels[i], x + barWidth / 2, canvas.height - 20);
+                ctx.fillText(value, x + barWidth / 2, y - 5);
+            });
+        }
+    </script>
+</body>
+</html>

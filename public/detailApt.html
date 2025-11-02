@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocHouse - Location Résidentielle et Touristique au Bénin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="flex flex-col min-h-screen bg-gray-50">
+    
+    <!-- HEADER -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-home text-3xl text-blue-600"></i>
+                        <span class="text-2xl font-bold text-gray-800">Loc<span class="text-blue-600">House</span></span>
+                    </a>
+                </div>
+
+                <!-- Navigation Desktop -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="/" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-home"></i>
+                        <span>Accueil</span>
+                    </a>
+                    <a href="/recherche" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-search"></i>
+                        <span>Rechercher</span>
+                    </a>
+                    <a href="/proprietaires" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-building"></i>
+                        <span>Propriétaires</span>
+                    </a>
+                    <a href="/contact" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact</span>
+                    </a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="/connexion" class="flex items-center space-x-2 px-4 py-2 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Connexion</span>
+                    </a>
+                    <a href="/inscription" class="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Inscription</span>
+                    </a>
+                </div>
+
+                <!-- Menu Mobile -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700 text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Mobile -->
+            <div id="mobileMenu" class="hidden md:hidden pb-4 border-t mt-2 pt-4">
+                <nav class="flex flex-col space-y-3">
+                    <a href="/" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-home"></i>
+                        <span>Accueil</span>
+                    </a>
+                    <a href="/recherche" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-search"></i>
+                        <span>Rechercher</span>
+                    </a>
+                    <a href="/proprietaires" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-building"></i>
+                        <span>Propriétaires</span>
+                    </a>
+                    <a href="/contact" class="flex items-center space-x-2 text-gray-700 hover:text-blue-600 transition py-2">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact</span>
+                    </a>
+                    <div class="flex flex-col space-y-2 pt-2">
+                        <a href="/connexion" class="flex items-center justify-center space-x-2 px-4 py-2 text-center text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-50 transition">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Connexion</span>
+                        </a>
+                        <a href="/inscription" class="flex items-center justify-center space-x-2 px-4 py-2 text-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Inscription</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow bg-gray-50">
+    
+    <!-- Galerie d'images -->
+    <section class="bg-white">
+        <div class="container mx-auto px-4 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- Image principale -->
+                <div class="relative overflow-hidden rounded-lg">
+                    <img id="mainImage" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994" alt="Image principale" class="w-full h-[400px] lg:h-[500px] object-cover">
+                    <button class="absolute top-4 right-4 bg-white text-gray-700 w-12 h-12 rounded-full flex items-center justify-center hover:text-red-500 transition shadow-lg">
+                        <i class="far fa-heart text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Grille images secondaires -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="relative overflow-hidden rounded-lg cursor-pointer hover:opacity-80 transition">
+                        <img src="https://images.unsplash.com/photo-1502672260066-6bc11996a479" alt="Image 2" class="w-full h-[190px] lg:h-[240px] object-cover thumbnail-image">
+                    </div>
+                    <div class="relative overflow-hidden rounded-lg cursor-pointer hover:opacity-80 transition">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" alt="Image 3" class="w-full h-[190px] lg:h-[240px] object-cover thumbnail-image">
+                    </div>
+                    <div class="relative overflow-hidden rounded-lg cursor-pointer hover:opacity-80 transition">
+                        <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb" alt="Image 4" class="w-full h-[190px] lg:h-[240px] object-cover thumbnail-image">
+                    </div>
+                    <div class="relative overflow-hidden rounded-lg cursor-pointer hover:opacity-80 transition">
+                        <div class="relative">
+                            <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" alt="Image 5" class="w-full h-[190px] lg:h-[240px] object-cover thumbnail-image">
+                            <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+                                <span class="text-white text-2xl font-bold">+8 photos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Colonne principale -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- En-tête annonce -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span class="inline-block bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">
+                                Résidentiel
+                            </span>
+                            <h1 class="text-3xl font-bold text-gray-800 mb-2">Appartement Moderne - Cotonou</h1>
+                            <div class="flex items-center text-gray-600 mb-3">
+                                <i class="fas fa-map-marker-alt mr-2"></i>
+                                <span>Akpakpa, Cotonou, Bénin</span>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-2">
+                                    <i class="fas fa-star text-yellow-500"></i>
+                                    <span class="text-gray-700 font-semibold">4.8</span>
+                                    <span class="text-gray-500">(12 avis)</span>
+                                </div>
+                                <span class="text-gray-400">•</span>
+                                <span class="text-gray-600">Vérifié</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-blue-600 font-bold text-3xl">80 000 FCFA</div>
+                            <div class="text-gray-500 text-sm">par mois</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Caractéristiques rapides -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t">
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-bed text-blue-600 text-2xl mb-2"></i>
+                            <div class="text-gray-800 font-semibold">3 Chambres</div>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-bath text-blue-600 text-2xl mb-2"></i>
+                            <div class="text-gray-800 font-semibold">2 Salles de bain</div>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-ruler-combined text-blue-600 text-2xl mb-2"></i>
+                            <div class="text-gray-800 font-semibold">120 m²</div>
+                        </div>
+                        <div class="text-center p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-couch text-blue-600 text-2xl mb-2"></i>
+                            <div class="text-gray-800 font-semibold">Meublé</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Description</h2>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Magnifique appartement moderne situé dans le quartier prisé d'Akpakpa à Cotonou. Cet espace lumineux et spacieux offre tout le confort nécessaire pour une vie agréable au Bénin.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        L'appartement dispose de 3 chambres spacieuses, d'un salon accueillant, d'une cuisine moderne entièrement équipée et de 2 salles de bain. Tous les meubles et équipements sont inclus dans le loyer.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Idéalement situé à proximité des commerces, restaurants, écoles internationales et axes routiers principaux. Quartier calme et sécurisé avec gardiennage 24h/24.
+                    </p>
+                </div>
+
+                <!-- Équipements -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Équipements et services</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-wifi text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">WiFi haut débit</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-fan text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Climatisation</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-car text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Parking privé</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-water text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Eau courante</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-bolt text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Électricité</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-shield-alt text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Sécurité 24h/24</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-utensils text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Cuisine équipée</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-tv text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Télévision</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-wind text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Générateur</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 bg-gray-50 rounded-lg">
+                            <i class="fas fa-broom text-blue-600 text-xl"></i>
+                            <span class="text-gray-800">Service ménage</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Localisation -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Localisation</h2>
+                    <div class="bg-gray-200 rounded-lg h-[300px] flex items-center justify-center mb-4">
+                        <div class="text-center text-gray-500">
+                            <i class="fas fa-map-marked-alt text-5xl mb-2"></i>
+                            <p>Carte interactive</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-gray-700">
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-blue-600 mt-1"></i>
+                            <span>Akpakpa, Cotonou, Bénin</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-store text-blue-600 mt-1"></i>
+                            <span>Centre commercial à 5 min</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-graduation-cap text-blue-600 mt-1"></i>
+                            <span>Écoles internationales à proximité</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i class="fas fa-hospital text-blue-600 mt-1"></i>
+                            <span>Clinique à 10 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Avis -->
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Avis des locataires</h2>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-star text-yellow-500 text-xl"></i>
+                            <span class="text-2xl font-bold text-gray-800">4.8</span>
+                            <span class="text-gray-500">(12 avis)</span>
+                        </div>
+                    </div>
+
+                    <!-- Répartition notes -->
+                    <div class="space-y-3 mb-6">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-gray-600 w-24">Propreté</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700 w-8">4.9</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-gray-600 w-24">Communication</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700 w-8">4.8</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-gray-600 w-24">Emplacement</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700 w-8">4.7</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-sm text-gray-600 w-24">Rapport qualité/prix</span>
+                            <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: 88%"></div>
+                            </div>
+                            <span class="text-sm font-semibold text-gray-700 w-8">4.6</span>
+                        </div>
+                    </div>
+
+                    <!-- Liste avis -->
+                    <div class="space-y-4">
+                        <div class="border-b pb-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">
+                                        AM
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Amina M.</div>
+                                        <div class="text-sm text-gray-500">Il y a 2 mois</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">
+                                Excellent appartement ! Très propre, bien situé et le propriétaire est très réactif. Je recommande vivement pour un séjour à Cotonou.
+                            </p>
+                        </div>
+
+                        <div class="border-b pb-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold">
+                                        JD
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Jean D.</div>
+                                        <div class="text-sm text-gray-500">Il y a 3 mois</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="far fa-star text-gray-300 text-sm"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">
+                                Bel appartement avec tout le confort nécessaire. Le quartier est calme et sécurisé. Seul bémol : quelques coupures d'eau occasionnelles.
+                            </p>
+                        </div>
+
+                        <div class="pb-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                                        SK
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-800">Sophie K.</div>
+                                        <div class="text-sm text-gray-500">Il y a 4 mois</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                    <i class="fas fa-star text-yellow-500 text-sm"></i>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">
+                                Parfait pour une famille ! Les chambres sont spacieuses et la cuisine bien équipée. Proche de tout. Merci au propriétaire pour son accueil.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button class="mt-4 w-full py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition font-semibold text-gray-700">
+                        Voir tous les avis
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Colonne latérale - Réservation -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-md p-6 sticky top-24">
+                    <div class="mb-6">
+                        <div class="text-blue-600 font-bold text-3xl mb-1">80 000 FCFA</div>
+                        <div class="text-gray-500">par mois</div>
+                    </div>
+
+                    <!-- Propriétaire -->
+                    <div class="flex items-center space-x-3 mb-6 p-4 bg-gray-50 rounded-lg">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                            KA
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-800">Kofi Adjovi</div>
+                            <div class="text-sm text-gray-500">Propriétaire vérifié</div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire contact -->
+                    <form class="space-y-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Date d'arrivée</label>
+                            <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Durée du séjour</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option>1 mois</option>
+                                <option>3 mois</option>
+                                <option>6 mois</option>
+                                <option>1 an</option>
+                                <option>Plus d'1 an</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nombre de personnes</label>
+                            <input type="number" min="1" value="1" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </form>
+
+                    <!-- Boutons action -->
+                    <div class="space-y-3">
+                        <button class="w-full py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-semibold flex items-center justify-center space-x-2">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Envoyer une demande</span>
+                        </button>
+                        <button class="w-full py-3 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 transition font-semibold flex items-center justify-center space-x-2">
+                            <i class="fas fa-phone"></i>
+                            <span>Appeler le propriétaire</span>
+                        </button>
+                        <button class="w-full py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-semibold flex items-center justify-center space-x-2">
+                            <i class="fab fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- Info supplémentaires -->
+                    <div class="mt-6 pt-6 border-t space-y-3 text-sm text-gray-600">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-green-600"></i>
+                            <span>Réponse sous 24h</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-shield-alt text-green-600"></i>
+                            <span>Propriété vérifiée</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-calendar-check text-green-600"></i>
+                            <span>Disponible immédiatement</span>
+                        </div>
+                    </div>
+
+                    <!-- Partage -->
+                    <div class="mt-6 pt-6 border-t">
+                        <div class="text-sm font-semibold text-gray-700 mb-3">Partager cette annonce</div>
+                        <div class="flex items-center space-x-2">
+                            <button class="flex-1 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                                <i class="fab fa-facebook text-blue-600"></i>
+                            </button>
+                            <button class="flex-1 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                                <i class="fab fa-twitter text-blue-400"></i>
+                            </button>
+                            <button class="flex-1 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                                <i class="fab fa-whatsapp text-green-600"></i>
+                            </button>
+                            <button class="flex-1 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                                <i class="fas fa-link text-gray-600"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<script>
+    // Changement d'image principale au clic sur miniature
+    const thumbnails = document.querySelectorAll('.thumbnail-image');
+    const mainImage = document.getElementById('mainImage');
+    
+    thumbnails.forEach(thumbnail => {
+        thumbnail.addEventListener('click', () => {
+            mainImage.src = thumbnail.src;
+        });
+    });
+</script>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                
+                <!-- À propos -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-home text-2xl text-blue-500"></i>
+                        <span class="text-xl font-bold text-white">Loc<span class="text-blue-500">House</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">
+                        Plateforme de location résidentielle et touristique sécurisée au Bénin.
+                    </p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-500 transition">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Liens Rapides -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Liens Rapides</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/recherche" class="hover:text-blue-500 transition">Rechercher un logement</a></li>
+                        <li><a href="/proprietaires" class="hover:text-blue-500 transition">Devenir propriétaire</a></li>
+                        <li><a href="/tarifs" class="hover:text-blue-500 transition">Tarifs d'abonnement</a></li>
+                        <li><a href="/faq" class="hover:text-blue-500 transition">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/contact" class="hover:text-blue-500 transition">Nous contacter</a></li>
+                        <li><a href="/aide" class="hover:text-blue-500 transition">Centre d'aide</a></li>
+                        <li><a href="/cgu" class="hover:text-blue-500 transition">CGU</a></li>
+                        <li><a href="/confidentialite" class="hover:text-blue-500 transition">Confidentialité</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start space-x-2">
+                            <i class="fas fa-map-marker-alt text-blue-500 mt-1"></i>
+                            <span>Cotonou, Bénin</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-blue-500"></i>
+                            <a href="mailto:contact@lochouse.bj" class="hover:text-blue-500 transition">contact@lochouse.bj</a>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone text-blue-500"></i>
+                            <span>+229 XX XX XX XX</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Ligne de séparation -->
+            <div class="border-t border-gray-800 mt-8 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                    <p>&copy; 2025 LocHouse. Tous droits réservés.</p>
+                    <p class="mt-2 md:mt-0">Conçu avec <i class="fas fa-heart text-red-500"></i> au Bénin</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
